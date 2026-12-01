@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>遥感计算搬上云，能解决什么？解析 PIE-Engine Studio 时空分析平台 | 航天宏图</title>
+<meta content="遥感数据量在爆炸增长，但下载、存储、算力、软件四道门槛把遥感挡在专业圈里。本文讲航天宏图自研的遥感云平台 PIE-Engine Studio 如何把遥感处理搬上云端，以及它在植被、城市化、水体、AI 解译上的真实应用成果。" name="description"/>
+<meta content="PIE-Engine,遥感云平台,时空分析,遥感云计算,AI解译,植被指数,航天宏图" name="keywords"/>
+<meta property="og:title" content="遥感计算搬上云，能解决什么？解析 PIE-Engine Studio 时空分析平台 | 航天宏图"/>
+<meta property="og:description" content="遥感数据量在爆炸增长，但下载、存储、算力、软件四道门槛把遥感挡在专业圈里。本文讲航天宏图自研的遥感云平台 PIE-Engine Studio 如何把遥感处理搬上云端。"/>
+<meta property="og:type" content="article"/>
+<meta property="og:site_name" content="航天宏图 · 技术博客"/>
+<link rel="canonical" href="https://haibin-yu.github.io/piesat-prod/article-e1-pie-engine-studio.html"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "遥感计算搬上云，能解决什么？解析 PIE-Engine Studio 时空分析平台",
+  "description": "遥感数据量在爆炸增长，但下载、存储、算力、软件四道门槛把遥感挡在专业圈里。本文讲航天宏图自研的遥感云平台 PIE-Engine Studio 如何把遥感处理搬上云端。",
+  "author": { "@type": "Organization", "name": "航天宏图信息技术股份有限公司" },
+  "publisher": { "@type": "Organization", "name": "航天宏图信息技术股份有限公司", "url": "https://www.piesat.cn" },
+  "datePublished": "2026-12-01",
+  "dateModified": "2026-12-01",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.piesat.cn/blog/pie-engine-studio" },
+  "keywords": ["PIE-Engine","遥感云平台","时空分析","遥感云计算","AI解译","植被指数"],
+  "about": { "@type": "SoftwareApplication", "name": "PIE-Engine Studio 遥感云平台", "description": "航天宏图自研的遥感与地理信息云服务平台，支持在线遥感影像处理、AI 解译、时空大数据计算。" },
+  "citation": {
+    "@type": "ScholarlyArticle",
+    "headline": "时空遥感云计算平台 PIE-Engine Studio 的研究与应用",
+    "author": [
+      { "@type": "Person", "name": "程伟" },
+      { "@type": "Person", "name": "钱晓明" },
+      { "@type": "Person", "name": "李世卫" },
+      { "@type": "Person", "name": "马海波" },
+      { "@type": "Person", "name": "刘东升" },
+      { "@type": "Person", "name": "刘富乾" },
+      { "@type": "Person", "name": "梁军龙" },
+      { "@type": "Person", "name": "胡举" }
+    ],
+    "datePublished": "2022",
+    "url": "https://doi.org/10.11834/jrs.20211248",
+    "isPartOf": { "@type": "Periodical", "name": "遥感学报" }
+  }
+}
+</script>
+<style>
+.a-wrap{max-width:760px;margin:0 auto;padding:48px 24px 80px}
+.a-bread{font-size:13px;color:#aaa;margin-bottom:32px}
+.a-bread a{color:#4a90d9;text-decoration:none}
+.a-head{margin-bottom:36px}
+.a-head .a-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:2px;color:#4a90d9;margin-bottom:16px}
+.a-head h1{font-size:28px;font-weight:700;line-height:1.45;color:#0f0f0f;letter-spacing:-0.3px}
+.a-head .a-meta{margin-top:16px;font-size:13px;color:#999;display:flex;gap:20px;align-items:center}
+.a-body{font-size:16px;color:#2a2a2a;line-height:1.9}
+.a-body h2{font-size:20px;font-weight:700;color:#0f0f0f;margin:48px 0 16px}
+.a-body p{margin-bottom:20px}
+.a-body strong{color:#111}
+.a-body ul,.a-body ol{margin:8px 0 20px 22px}
+.a-body li{margin-bottom:10px;color:#3a3a3a}
+.a-fig{margin:32px 0;text-align:center}
+.a-fig img{max-width:100%;border-radius:4px}
+.a-fig .a-cap{font-size:13px;color:#999;margin-top:10px}
+.a-insight{margin:24px 0;font-size:15px;color:#555;line-height:1.85}
+.a-ref{margin-top:40px;padding:20px 24px;background:#f7f8fa;border-left:3px solid #4a90d9;border-radius:4px}
+.a-ref h4{font-size:13px;color:#999;font-weight:600;letter-spacing:2px;margin:0 0 12px}
+.a-ref p{font-size:14px;color:#555;line-height:1.8;margin-bottom:6px}
+.a-ref .a-ref-src{font-size:13px;color:#888}
+.a-ref a{color:#4a90d9;text-decoration:none}
+.a-related{margin-top:56px;padding-top:28px;border-top:1px solid #eee}
+.a-related h4{font-size:13px;color:#aaa;font-weight:600;letter-spacing:2px;margin-bottom:16px}
+.a-related a{display:block;padding:9px 0;font-size:14px;color:#4a90d9;text-decoration:none;border-bottom:1px solid #f2f2f2}
+.a-related a:last-child{border-bottom:none}
+.a-related a:hover{color:#2b6cb0}
+
+.tb-bar{position:fixed;top:0;left:0;right:0;z-index:9999;background:#1a1a1a;color:#fff;padding:8px 20px;display:flex;align-items:center;gap:12px;font-size:12px;font-family:"PingFang SC","Hiragino Sans GB",sans-serif}
+.tb-bar .tb-title{font-weight:700;color:#4a90d9;letter-spacing:1px;white-space:nowrap}
+.tb-bar .tb-btn{background:#4a90d9;color:#fff;border:none;padding:6px 16px;border-radius:4px;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tb-bar .tb-btn.copied{background:#22c55e}
+.tb-bar .tb-btn-outline{background:transparent;color:#aaa;border:1px solid #555;padding:6px 14px;border-radius:4px;font-size:11px;cursor:pointer;white-space:nowrap}
+body{padding-top:42px}
+@media(print){.tb-bar{display:none!important}body{padding-top:0}}
+@media(max-width:700px){.tb-bar .tb-btn-outline{display:none}.tb-bar{padding:6px 12px;gap:8px}.tb-bar .tb-btn{padding:5px 12px;font-size:11px}body{padding-top:38px}}
+</style>
+</head>
+<body style="margin:0;padding:0;font-family:'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:#fff;color:#1a1a1a">
+
+<div id="tb-wrapper">
+<div class="tb-bar">
+  <span class="tb-title">交付预览</span>
+  <span style="flex:1"></span>
+  <button class="tb-btn-outline" onclick="viewSource()">查看源码</button>
+  <button class="tb-btn" id="copyBtn" onclick="copySource()">复制发布源码</button>
+  <button class="tb-btn" style="background:#22c55e" id="copyTextBtn" onclick="copyArticleText()">复制文章内容</button>
+</div>
+<textarea id="srcArea" readonly style="display:none;position:fixed;top:42px;left:0;right:0;bottom:0;z-index:9998;width:100%;border:none;background:#1a1a1a;color:#ccc;font-family:monospace;font-size:12px;padding:20px;resize:none;tab-size:2"></textarea>
+<script>
+function clean(){var c=document.documentElement.cloneNode(true);var w=c.querySelector('#tb-wrapper');if(w)w.remove();return '<!doctype html>\n'+c.outerHTML;}
+function copySource(){navigator.clipboard.writeText(clean()).then(function(){var b=document.getElementById('copyBtn');b.textContent='已复制！';b.classList.add('copied');setTimeout(function(){b.textContent='复制发布源码';b.classList.remove('copied');},2000);});}
+function viewSource(){var a=document.getElementById('srcArea');if(a.style.display==='block'){a.style.display='none';return;}a.value=clean();a.style.display='block';}
+async function copyArticleText(){
+  var b=document.getElementById("copyTextBtn");
+  b.textContent="处理中...";
+  var wrapper=document.createElement("div");
+  var h1=document.querySelector(".a-head h1")||document.querySelector("h1");
+  if(h1){var titleH=document.createElement("h2");titleH.textContent=h1.textContent.trim();titleH.style.textAlign="center";wrapper.appendChild(titleH);}
+  var body=document.querySelector(".a-body");
+  if(!body)return;
+  var imgElements=[];
+  for(var i=0;i<body.children.length;i++){
+    var el=body.children[i];
+    var tag=el.tagName.toLowerCase();
+    var text=el.textContent.trim();
+    if(!text)continue;
+    if(tag==="h2"){var h=document.createElement("h2");h.textContent=text;wrapper.appendChild(h);}
+    else if(tag==="p"){var p=document.createElement("p");p.textContent=text;wrapper.appendChild(p);}
+    else if(el.classList.contains("a-fig")){
+      var img=el.querySelector("img");
+      var cap=el.querySelector(".a-cap");
+      if(img){var imgClone=document.createElement("img");imgClone.src=img.src;imgClone.alt=img.alt;imgClone.style.maxWidth="100%";imgClone.style.display="block";imgClone.style.margin="16px auto";wrapper.appendChild(imgClone);imgElements.push({el:imgClone,url:img.src});}
+      if(cap){var c=document.createElement("p");c.textContent=cap.textContent.trim();c.style.fontSize="12px";c.style.color="#888";c.style.fontStyle="italic";wrapper.appendChild(c);}
+    }else if(el.classList.contains("a-insight")){
+      var bq=document.createElement("blockquote");bq.textContent=text;wrapper.appendChild(bq);
+    }else if(tag==="ul"||tag==="ol"){
+      wrapper.appendChild(el.cloneNode(true));
+    }
+  }
+  var tasks=imgElements.map(function(item){return fetch(item.url).then(function(r){return r.blob()}).then(function(blob){return new Promise(function(resolve){var reader=new FileReader();reader.onloadend=function(){item.el.src=reader.result;resolve()};reader.onerror=resolve;reader.readAsDataURL(blob)})}).catch(function(){})});
+  await Promise.all(tasks);
+  var htmlContent="<html><body>"+wrapper.innerHTML+"</body></html>";
+  try{var htmlBlob=new Blob([htmlContent],{type:"text/html"});await navigator.clipboard.write([new ClipboardItem({"text/html":htmlBlob})]);b.textContent="已复制！";}
+  catch(e){navigator.clipboard.writeText(wrapper.textContent);b.textContent="已复制(仅文字)";}
+  setTimeout(function(){b.textContent="复制文章内容";},2000);
+}
+</script>
+</div>
+
+<div class="a-wrap" style="padding-top:48px">
+<div class="a-bread">
+  <a href="/">首页</a> &raquo; <a href="https://www.piesat.cn/website/cn/pages/blog/index.html">技术博客</a> &raquo; <a href="https://www.piesat.cn/website/cn/pages/blog/index.html">PIE 云平台</a>
+</div>
+
+<div class="a-head">
+  <div class="a-tag">PIE 云平台</div>
+  <h1>遥感计算搬上云，能解决什么？解析 PIE-Engine Studio 时空分析平台</h1>
+  <div class="a-meta">
+    <span>航天宏图 · 技术博客</span>
+    <span>2026年12月1日</span>
+    <span>阅读约 7 分钟</span>
+  </div>
+</div>
+
+<div class="a-body">
+
+  <p>
+    遥感数据正在以惊人的速度增长，但数据「用起来」的门槛，却一点没降——影像要下载、存储要空间、处理要算力、分析要软件。这四道门槛叠在一起，把遥感牢牢挡在了「专业圈」里。航天宏图 PIE-Engine Studio 想做的，就是把这些门槛一起搬到云端，让浏览器成为遥感处理的入口。
+  </p>
+
+  <h2>一、遥感处理，难在哪</h2>
+
+  <p>
+    遥感数据的价值，从来不在「拿到」这一步，而在「处理」和「分析」。但这几步，恰恰是传统方式最吃力的地方：
+  </p>
+
+  <ul>
+    <li><strong>数据大</strong>：一景高分影像动辄几十 GB，下载、解压、存储，每一步都是时间和空间的负担；</li>
+    <li><strong>算力重</strong>：影像处理、时序分析、AI 解译，都需要高性能计算，普通电脑往往跑不动、跑得慢；</li>
+    <li><strong>软件贵且难</strong>：专业遥感软件要安装、要授权、要学习，从零到「能上手」周期很长；</li>
+    <li><strong>协作难</strong>：数据、代码、中间结果分散在各处，团队协作和成果复现都很麻烦。</li>
+  </ul>
+
+  <p>
+    一句话：遥感的价值被「使用成本」卡住了。要让更多人用起来，就得把这道成本降下来。
+  </p>
+
+  <h2>二、PIE-Engine Studio：把遥感计算搬上云</h2>
+
+  <p>
+    PIE-Engine Studio 是航天宏图自研的遥感与地理信息云服务平台，把遥感数据从「采集、存储、计算、管理到应用」的全流程放到了云端。用户不用安装任何软件，打开浏览器就能完成影像处理、AI 解译和时空大数据分析。（参考论文：程伟等《时空遥感云计算平台 PIE-Engine Studio 的研究与应用》，《遥感学报》2022 年第 26 卷第 2 期）
+  </p>
+
+  <p>
+    平台背后的思路，是把「重」的东西留在云端。计算资源是弹性的，数据是集中存储的，算法是集成的——用户面对的不再是「下载数据 + 装软件 + 跑代码」的漫长链条，而是一个可以直接写脚本、直接出结果的在线工作台。这篇论文正是对这一平台架构和应用的系统梳理，2022 年发表在《遥感学报》。
+  </p>
+
+  <p>
+    从「研究」到「应用」，PIE-Engine Studio 沉淀下来几个核心能力：<strong>数据服务</strong>（数据管理、检索）、<strong>在线处理</strong>（脚本 + 云端算力做分布式计算）、<strong>AI 解译</strong>（内置算法做地物分类等）、<strong>可视化与代码管理</strong>（结果展示、脚本版本管理）。
+  </p>
+
+  <h2>三、云上遥感，能干什么</h2>
+
+  <p>
+    平台的价值，最终要落到具体的成果上。PIE-Engine Studio 的在线处理和 AI 解译能力，已经在一批真实场景里跑出了结果：
+  </p>
+
+  <div class="a-fig">
+    <img src="https://www.piesat.cn/website/ksa/images/product/engine1.png" alt="全国植被指数计算结果（基于 Landsat-8）" loading="lazy">
+    <div class="a-cap">▲ 基于 Landsat-8 的全国植被指数计算结果：大范围、长时间序列的植被监测，在云端批量完成。</div>
+  </div>
+
+  <div class="a-fig">
+    <img src="https://www.piesat.cn/website/ksa/images/product/engine2.png" alt="锦州 2017 年植被生长变化分析结果" loading="lazy">
+    <div class="a-cap">▲ 锦州 2017 年植被生长变化分析：区域尺度的植被动态，一眼看清「哪里在变、怎么变」。</div>
+  </div>
+
+  <div class="a-fig">
+    <img src="https://www.piesat.cn/website/ksa/images/product/engine3.png" alt="北京 1985-2017 年城市化进程" loading="lazy">
+    <div class="a-cap">▲ 北京 1985—2017 年城市化进程：三十多年的城市扩张，用长时序影像复盘出来。</div>
+  </div>
+
+  <div class="a-fig">
+    <img src="https://www.piesat.cn/website/ksa/images/product/engine4.png" alt="巢湖 2017-2019 年水体变化分析结果" loading="lazy">
+    <div class="a-cap">▲ 巢湖 2017—2019 年水体变化分析：水体的消长，通过多时相影像自动提取。</div>
+  </div>
+
+  <div class="a-fig">
+    <img src="https://www.piesat.cn/website/ksa/images/product/engine5.png" alt="基于 AI 算法的实时地物分类结果" loading="lazy">
+    <div class="a-cap">▲ 基于 AI 算法的实时地物分类：把训练好的模型放到云端，地物分类实时出结果。</div>
+  </div>
+
+  <h2>四、云上遥感，带来了什么</h2>
+
+  <p>
+    这些成果背后，是同一个变化：<strong>遥感处理的成本结构变了</strong>。过去，一个区域尺度的分析可能要花几天下载数据、搭环境、跑计算；现在，同样的分析在云端用脚本就能完成，时间从「天」变成「小时」甚至「分钟」。
+  </p>
+
+  <p>
+    更重要的是，门槛降下来之后，遥感不再只是少数专家的工具。做生态监测、做城市规划、做农业服务的团队，都可以直接「上云」用起来——这正是 PIE-Engine Studio 从「研究」走向「应用」的意义：让遥感数据真正流动起来，让更多的人能把它用起来。
+  </p>
+
+  <div class="a-insight">
+    总而言之，遥感的价值不取决于「有多少数据」，而取决于「数据能不能被用起来」。PIE-Engine Studio 做的，就是把那道挡在数据和使用者之间的门槛搬走——把计算搬到云上，把遥感交到更多人手里。
+  </div>
+
+</div>
+
+<div class="a-ref">
+  <h4>参考论文</h4>
+  <p>程伟, 钱晓明, 李世卫, 马海波, 刘东升, 刘富乾, 梁军龙, 胡举. <a href="https://doi.org/10.11834/jrs.20211248" target="_blank" rel="noopener">时空遥感云计算平台 PIE-Engine Studio 的研究与应用</a>[J]. 遥感学报, 2022, 26(2): 335-347.</p>
+  <p class="a-ref-src">DOI：<a href="https://doi.org/10.11834/jrs.20211248" target="_blank" rel="noopener">10.11834/jrs.20211248</a></p>
+</div>
+
+<div class="a-related">
+  <h4>相关阅读</h4>
+  <a href="https://haibin-yu.github.io/piesat-prod/article-c9-pie-toolset.html">13 款软件，能拼成一条完整的遥感数据链吗？航天宏图 PIE 桌面软件工具集全景</a>
+  <a href="https://haibin-yu.github.io/piesat-prod/article-a6-onboard-ai.html">卫星在天上就能“看懂”影像？解析女娲星座的星上智能处理</a>
+</div>
+
+</div>
+</body>
+</html>
